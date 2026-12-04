@@ -19,6 +19,7 @@ export const TIKTOK_IDS: string[] = [
   "7712528562791861507", // he didn't deserve it (6.6M)
   "7711564926417980686", // the only survivor (5.8M)
   "7711115980126047510", // the keys (4.0M)
+  "7714707126559591698", // he only wanted to be an astronaut (3.1M)
 ];
 
 // The crew photo. Put the image at public/crew.jpg and it shows up in the memorial.
