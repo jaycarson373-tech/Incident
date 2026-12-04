@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 4700",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "import:tape": "node scripts/import-tape.mjs"
   },
   "dependencies": {
     "react": "19.2.0",

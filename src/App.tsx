@@ -65,6 +65,7 @@ function Photograph() {
 function App() {
   const [selected, setSelected] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [failedTape, setFailedTape] = useState("");
   const [copyState, setCopyState] = useState("");
   const tape = tapes[selected];
   const original = "https://www.tiktok.com/@" + tape.by + "/video/" + tape.id;
@@ -174,19 +175,17 @@ function App() {
                     TAPE {String(selected + 1).padStart(2, "0")} /{" "}
                     {String(tapes.length).padStart(2, "0")}
                   </div>
-                  {playing && tape.src ? (
-                    <video src={tape.src} controls playsInline autoPlay />
-                  ) : playing ? (
-                    <iframe
+                  {playing ? (
+                    <video
                       key={tape.id}
-                      title={tape.title + " by @" + tape.by}
-                      src={
-                        "https://www.tiktok.com/player/v1/" +
-                        tape.id +
-                        "?autoplay=1&rel=0&music_info=0&description=0&controls=1&timestamp=1"
-                      }
-                      allow="fullscreen; autoplay; encrypted-media; picture-in-picture"
-                      allowFullScreen
+                      src={tape.src ?? "/tapes/" + tape.id + ".mp4"}
+                      poster={"/archive/" + tape.id + ".webp"}
+                      aria-label={tape.title + " by @" + tape.by}
+                      controls
+                      playsInline
+                      autoPlay
+                      onError={() => setFailedTape(tape.id)}
+                      onLoadedData={() => setFailedTape("")}
                     />
                   ) : (
                     <button
@@ -205,8 +204,13 @@ function App() {
                   </div>
                   <h3>{tape.title}</h3>
                   <p>{tape.note}</p>
+                  {failedTape === tape.id && (
+                    <p role="status">
+                      This tape could not load. Open the original below.
+                    </p>
+                  )}
                   <a href={original} target="_blank" rel="noreferrer">
-                    Watch on TikTok · @{tape.by}
+                    Original edit by @{tape.by}
                   </a>
                 </div>
                 <div className="tape-controls">
