@@ -1031,3 +1031,10 @@ body:has(.print-viewer[open]){overflow:hidden}
 
 .hero:has([data-shot="chase"]) {--flight-negative:url("/archive/stills/surface.jpg")}
 .hero:has([data-shot="survivor"]) {--flight-negative:url("/archive/return.jpg")}
+
+.screening .opening-sound {
+  position:absolute; left:50%; bottom:max(15%, 80px); transform:translateX(-50%);
+  min-height:48px; padding:0 22px; border:1px solid #b4a793; border-radius:4px;
+  background:#151310ed; color:#fff; font:14px var(--mono); cursor:pointer;
+}
+.screening .opening-sound:focus-visible {outline:2px solid white; outline-offset:4px}

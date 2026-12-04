@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 export default function OpeningTape({ onClose }: { onClose: (ended: boolean) => void }) {
   const video = useRef<HTMLVideoElement>(null);
+  const [autoplay] = useState(() => !matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [muted, setMuted] = useState(false);
   const [action, setAction] = useState("Play with sound");
   const close = useCallback((ended: boolean) => {
@@ -12,7 +13,7 @@ export default function OpeningTape({ onClose }: { onClose: (ended: boolean) => 
   useEffect(() => {
     const reel = video.current;
     if (!reel) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!autoplay) {
       setAction("Play film");
       return;
     }
@@ -30,7 +31,7 @@ export default function OpeningTape({ onClose }: { onClose: (ended: boolean) => 
     }
     void start(reel);
     return () => { active = false; };
-  }, []);
+  }, [autoplay]);
 
   useEffect(() => {
     const escape = (e: KeyboardEvent) => { if (e.key === "Escape" && !document.fullscreenElement) close(false); };
@@ -54,14 +55,18 @@ export default function OpeningTape({ onClose }: { onClose: (ended: boolean) => 
       <button type="button" onClick={() => close(false)}>Skip to archive <span aria-hidden="true">↗</span></button>
     </div>
     <div className="projection">
-      <video ref={video} playsInline controls muted={muted} preload="auto"
+      <video ref={video} autoPlay={autoplay} playsInline controls muted={muted} preload="auto"
         aria-label="Jupiter 2011 Incident, opening film" src="/archive/incident-intro.mp4" poster="/archive/incident-intro.jpg"
         onVolumeChange={e => setMuted(e.currentTarget.muted)} onEnded={() => close(true)}
         onError={() => setAction("Retry playback")} />
+      {(muted || action !== "Play with sound") && (
+        <button className="opening-sound" type="button" onClick={() => void enableSound()}>
+          {action === "Play with sound" ? "Tap for sound" : action}
+        </button>
+      )}
     </div>
     <div className="screening-footer">
       <div><small>Jupiter expedition / 2011</small><strong>Opening film</strong></div>
-      {muted || action !== "Play with sound" ? <button onClick={() => void enableSound()}>{action}</button> : <span className="sound-status">Sound on</span>}
     </div>
   </main>;
 }
