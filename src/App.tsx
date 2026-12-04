@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import ArchiveMusic from "./ArchiveMusic";
 import OpeningTape, { shouldOpenTape } from "./OpeningTape";
 import Receiver from "./Receiver";
 import FlightPhotos from "./FlightPhotos";
@@ -83,10 +84,7 @@ function Transmission({ onOpen }: { onOpen: () => void }) {
           <img src="/archive/transmission.webp" alt="" />
         )}
         {(ended || !motion) && (
-          <span className="feed-warning">
-            The following recording may be uncomfortable to watch.
-            <small>Play the full tape</small>
-          </span>
+          <span className="feed-replay">Play cabin recording</span>
         )}
         <span className="feed-caption">CABIN FEED</span>
       </button>
@@ -99,6 +97,8 @@ function Transmission({ onOpen }: { onOpen: () => void }) {
 }
 function App() {
   const [screening, setScreening] = useState(shouldOpenTape);
+  const [afterFilm, setAfterFilm] = useState(false);
+  const [audibleTape, setAudibleTape] = useState("");
   const [camera, setCamera] = useState<"orbit" | "cabin">("orbit");
   const [selected, setSelected] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -140,7 +140,8 @@ function App() {
         />
       </main>
     );
-  if (screening) return <OpeningTape onClose={() => {
+  if (screening) return <OpeningTape onClose={ended => {
+    setAfterFilm(ended);
     setScreening(false);
     requestAnimationFrame(() => document.getElementById("case-title")?.focus({ preventScroll: true }));
   }} />;
@@ -157,6 +158,7 @@ function App() {
             <a href="#photos">Photos</a>
             <a href="#manifest">Crew</a>
             <a href="#incident">$INCIDENT</a>
+            <ArchiveMusic afterFilm={afterFilm} tapePlaying={playing && audibleTape === tape.id} />
           </nav>
         </div>
       </header>
@@ -180,9 +182,9 @@ function App() {
               <p className="intro-copy">
                 One tape ends with a name. The news broadcast gives no cause. What happened in the cabin?
               </p>
-              <button className="play-main" onClick={() => { setPlaying(false); setScreening(true); window.scrollTo(0, 0); }}>
+              <button className="play-main" onClick={() => { setPlaying(false); setAudibleTape(""); setScreening(true); window.scrollTo(0, 0); }}>
                 <span aria-hidden="true">▶︎</span> Replay the opening{" "}
-                <small>0:29</small>
+                <small>0:04</small>
               </button>
               <a className="radio-link" href="#receiver">Tune the receiver</a>
             </div>
@@ -232,7 +234,10 @@ function App() {
                       controls
                       playsInline
                       autoPlay
-                      onError={() => setFailedTape(tape.id)}
+                      onPlay={() => setAudibleTape(tape.id)}
+                      onPause={() => setAudibleTape(current => current === tape.id ? "" : current)}
+                      onEnded={() => setAudibleTape("")}
+                      onError={() => { setFailedTape(tape.id); setAudibleTape(""); }}
                       onLoadedData={() => setFailedTape("")}
                     />
                   ) : (
