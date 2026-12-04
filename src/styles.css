@@ -959,3 +959,22 @@ summary small,
 .key-caption button:hover {background:#3a2920}
 @media(max-width:760px){.camera-console{max-width:580px;justify-self:center}.hero-grid{padding-top:35px;gap:20px}.key-caption{padding:9px 0}.key-caption button{padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){.jovian-clouds,.drifting-key{animation:none}}
+
+.flight-photos{padding:38px 0 50px;border-block:1px solid #34302d;background:#0e1012;color:#e8e5dc;scroll-margin-top:12px}
+.photos-heading,.print-toolbar,.print-controls,.print-caption{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.photos-heading{margin:0 0 17px}.photos-heading h2{margin:0;font-size:clamp(32px,4.3vw,58px)}
+.photos-heading small,.print-toolbar,.print-controls small{color:#d3b18b;font:600 12px var(--mono)}
+.contact-sheet{display:grid;grid-template-columns:1.68fr 1fr 1fr;grid-template-areas:"cockpit pursuit portrait" "surface cabin portrait";gap:12px}
+.print{border:1px solid #47413a;background:#060708;color:#efe7d8;text-align:left;padding:0;display:flex;flex-direction:column;overflow:hidden}
+.print img{width:100%;height:clamp(105px,12.8vw,172px);object-fit:cover;object-position:center 42%;display:block}
+.print-cockpit{grid-area:cockpit}.print-pursuit{grid-area:pursuit}.print-surface{grid-area:surface}.print-cabin{grid-area:cabin}.print-portrait{grid-area:portrait}
+.print-portrait img{height:0;min-height:0;flex:1;object-position:center 30%}
+.print-caption{width:100%;min-height:38px;padding:8px 12px;font:500 13px/1.2 var(--mono)}.print-caption b{font-weight:500}.print-caption span{color:#dea475}
+.print:hover{border-color:#cf986b}.print:hover .print-caption{background:#28221e}
+.print-viewer{box-sizing:border-box;width:min(880px,94vw);max-width:94vw;max-height:94dvh;overflow:auto;margin:auto;background:#111316;color:#eee9e2;border:1px solid #605144;padding:0}
+.print-viewer::backdrop{background:#030406ed}.print-toolbar,.print-controls{padding:8px 15px}
+.print-toolbar{border-bottom:1px solid #443c33}.print-toolbar button,.print-controls button{background:#1d1f20;color:#f0e6d7;border:1px solid #5a5148;min-width:44px;min-height:44px;padding-inline:10px}
+.full-print{display:block;width:100%;height:min(62dvh,570px);object-fit:contain;background:#060709}
+.print-controls{border-top:1px solid #443c33}.print-controls>div{margin-right:auto}.print-controls h3{font:500 19px Georgia,serif;margin:3px 0}
+body:has(.print-viewer[open]){overflow:hidden}
+@media(max-width:700px){.flight-photos{padding:25px 0}.contact-sheet{grid-template-columns:1fr 1fr;grid-template-areas:"cockpit cockpit" "pursuit portrait" "cabin portrait" "surface surface";gap:8px}.print img{height:auto;aspect-ratio:16/9}.print-portrait img{height:0;aspect-ratio:auto}.print-caption{padding:7px;font-size:11px;gap:3px}.header-inner{flex-wrap:wrap;gap:7px 10px;padding-block:9px}.header-inner nav{flex-wrap:wrap}.print-controls h3{font-size:16px}}

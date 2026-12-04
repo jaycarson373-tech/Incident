@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import FlightPhotos from "./FlightPhotos";
 import { Jupiter } from "./Jupiter";
 import { CA, tapes, KEYS_TAPE_ID, X_URL } from "./config";
 
@@ -150,6 +151,7 @@ function App() {
           <Brand />
           <nav aria-label="Main">
             <a href="#recordings">Recordings</a>
+            <a href="#photos">Photos</a>
             <a href="#manifest">Crew</a>
             <a href="#incident">$INCIDENT</a>
           </nav>
@@ -189,6 +191,7 @@ function App() {
             </div>
           </div>
         </section>
+        <FlightPhotos />
         <section className="tapes section" id="recordings">
           <div className="wrap">
             <div className="section-head" id="footage">

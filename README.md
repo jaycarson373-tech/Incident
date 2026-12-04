@@ -13,3 +13,5 @@ Set `VITE_CA` in Vercel and redeploy to enable the token, chart and address cont
 Jupiter imagery: NASA/JPL/Space Science Institute, PIA02873.
 
 The exterior camera restores the keys recording (now indexed as **Keys O Algo**) alongside the original cabin feed. The globe uses the [2015 Hubble OPAL global map](https://svs.gsfc.nasa.gov/12021/), credited to NASA, ESA, A. Simon (GSFC), M. Wong (UC Berkeley) and G. Orton (JPL-Caltech). The plate uses an accelerated rotation for the fictional archive. Its texture and three original brass key illustrations pause offscreen, in a hidden tab, or when reduced motion is enabled.
+
+Flight photographs uses the five supplied JPEGs in a contact sheet below the exterior camera. Each opens uncropped in the photo viewer. The rotating planet’s keys use the face detail from the surface chase still.

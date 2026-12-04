@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react";
 function Key({ x, y, delay, angle }: { x: number; y: number; delay: string; angle: number }) {
   return <g transform={`translate(${x} ${y}) rotate(${angle})`}>
     <g className="drifting-key" style={{ animationDelay: delay }}>
-      <path d="M-21-6 -16-11 -9-11 -4-6 -4 0 -10 6 -16 6 -21 1Z M-16-4 -13-7 -10-7 -8-5 -8-2 -12 2 -15 2 -17 0Z M-5-4H18V5H14V0H10V4H6V-1H-5Z" fillRule="evenodd" fill="url(#key-metal)" stroke="#fff0bd" strokeWidth=".65" />
+      <use href="#archive-key" />
+
     </g>
   </g>;
 }
@@ -28,7 +29,14 @@ export function Jupiter({ onPlay }: { onPlay: () => void }) {
     <div className="orbit-visual">
       <div className="planet-limb" role="img" aria-label="Jupiter’s rotating cloud bands with three brass keys in orbit"><div className="jovian-clouds" /></div>
       <svg viewBox="0 0 600 350" aria-hidden="true">
-        <defs><linearGradient id="key-metal" x2=".3" y2="1"><stop stopColor="#fff1bd"/><stop offset=".45" stopColor="#e5af6c"/><stop offset="1" stopColor="#965631"/></linearGradient></defs>
+        <defs><linearGradient id="key-metal" x2=".3" y2="1"><stop stopColor="#fff1bd"/><stop offset=".45" stopColor="#e5af6c"/><stop offset="1" stopColor="#965631"/></linearGradient>
+          <clipPath id="key-face"><ellipse cx="0" cy="-7" rx="10" ry="9.5"/></clipPath>
+          <g id="archive-key">
+            <path d="M-3 1h6v19H0v-3h-4v-4h4v-3h-3Z" fill="url(#key-metal)" stroke="#e9be75" strokeWidth=".7"/>
+            <ellipse cy="-7" rx="10.8" ry="10.3" fill="url(#key-metal)"/>
+            <g clipPath="url(#key-face)"><image href="/archive/stills/surface.jpg" x="-67" y="-19" width="115" height="64.5"/></g>
+            <circle cy="-18.5" r="2.5" fill="none" stroke="#ce9d56" strokeWidth="2"/>
+          </g></defs>
         <ellipse cx="300" cy="178" rx="244" ry="61" transform="rotate(-17 300 178)" fill="none" stroke="#c79562" strokeWidth=".9" strokeDasharray="2 6" opacity=".65"/>
         <Key x={83} y={242} angle={-27} delay="-1s"/><Key x={478} y={93} angle={20} delay="-4s"/><Key x={409} y={199} angle={-51} delay="-7s"/>
       </svg>
