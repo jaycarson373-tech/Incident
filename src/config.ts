@@ -1,5 +1,6 @@
 export const CA = ((import.meta.env.VITE_CA as string | undefined) ?? "").trim();
-export const X_URL = (import.meta.env.VITE_X_URL as string | undefined)?.trim() || "https://x.com/jupiteronpf";
+export const X_URL = (import.meta.env.VITE_X_URL as string | undefined)?.trim() || "https://x.com/JupIncident2011";
+export const X_COMMUNITY_URL = "https://x.com/i/communities/2035175445306491179";
 export const SURVIVOR = "7712188634488769814";
 export const BLACK_BOX = "7712999362535771414";
 export const KEYS_TAPE_ID = "7711115980126047510";

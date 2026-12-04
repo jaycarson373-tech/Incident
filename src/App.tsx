@@ -5,7 +5,7 @@ import Story, { jumpToChapter } from "./Story";
 import ContactPrint from "./ContactPrint";
 import FlightPhotos from "./FlightPhotos";
 import { Jupiter } from "./Jupiter";
-import { CA, BLACK_BOX, SURVIVOR, X_URL } from "./config";
+import { CA, BLACK_BOX, SURVIVOR, X_URL, X_COMMUNITY_URL } from "./config";
 
 const crew = [
   [
@@ -243,6 +243,7 @@ function App() {
             </div>
             <a href={CA ? "https://dexscreener.com/solana/" + CA : "https://dexscreener.com/solana"}>DEX Screener ↗</a>
             <a href={CA ? "https://pump.fun/coin/" + CA : "https://pump.fun/"}>Pump.fun ↗</a>
+            <a href={X_COMMUNITY_URL}>X Community ↗</a>
           </div>
         </div>
       </footer>
