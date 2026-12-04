@@ -1,5 +1,6 @@
 export const CA = ((import.meta.env.VITE_CA as string | undefined) ?? "").trim();
-export const X_URL = "https://x.com/jupiteronpf";
+export const X_URL = (import.meta.env.VITE_X_URL as string | undefined)?.trim() || "https://x.com/jupiteronpf";
+export const SURVIVOR = "7712188634488769814";
 export const BLACK_BOX = "7712999362535771414";
 export const KEYS_TAPE_ID = "7711115980126047510";
 
@@ -18,7 +19,7 @@ export const chapters: readonly Chapter[] = [
     line: "The teacher asks what he wants to be. The boy in the striped shirt wants to be an astronaut.",
   },
   {
-    id: "7712188634488769814", title: "The Survivor · CaseOh", when: "Liftoff", art: "stills/portrait.jpg", credit: "gigasethh",
+    id: SURVIVOR, title: "The Survivor · CaseOh", when: "Liftoff", art: "stills/portrait.jpg", credit: "gigasethh",
     line: "At liftoff, CaseOh jokes about the snacks he packed. By day 212, he’s the one filming inside the cabin.",
   },
   {

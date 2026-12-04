@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import ArchiveMusic from "./ArchiveMusic";
 import OpeningTape from "./OpeningTape";
 import Story, { jumpToChapter } from "./Story";
+import ContactPrint from "./ContactPrint";
 import FlightPhotos from "./FlightPhotos";
 import { Jupiter } from "./Jupiter";
-import { CA, BLACK_BOX, KEYS_TAPE_ID, X_URL } from "./config";
+import { CA, BLACK_BOX, SURVIVOR, X_URL } from "./config";
 
 const crew = [
   [
@@ -152,6 +153,9 @@ function App() {
             <a href="#incident">$INCIDENT</a>
             <ArchiveMusic afterFilm={afterFilm} tapePlaying={tapePlaying} />
           </nav>
+          <a className="project-x" href={X_URL} aria-label="Project on X">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2h3.68l-8.04 9.2L24 22h-7.41l-5.81-7.6L4.12 22H.43l8.6-9.84L0 2h7.6l5.25 6.94L18.9 2ZM17.6 20h2.04L6.48 3.9H4.3L17.6 20Z"/></svg>
+          </a>
         </div>
       </header>
       <main>
@@ -159,7 +163,7 @@ function App() {
           <div className="wrap hero-grid">
             <div className="intro">
               <div className="eyebrow">
-                <b /> Open case &nbsp;/&nbsp; 2011
+                <b /> Open case / <time dateTime="2011-08-29">August 29, 2011</time>
               </div>
               <h1 id="case-title" tabIndex={-1}>
                 The Jupiter
@@ -179,7 +183,7 @@ function App() {
                 <button type="button" aria-pressed={camera === "orbit"} onClick={() => setCamera("orbit")}>Exterior</button>
                 <button type="button" aria-pressed={camera === "cabin"} onClick={() => setCamera("cabin")}>Cabin feed</button>
               </div>
-              {camera === "orbit" ? <Jupiter onPlay={() => jumpToChapter(KEYS_TAPE_ID)} /> : <Transmission onOpen={() => jumpToChapter(BLACK_BOX)} />}
+              {camera === "orbit" ? <Jupiter onPlay={() => jumpToChapter(SURVIVOR)} /> : <Transmission onOpen={() => jumpToChapter(BLACK_BOX)} />}
             </div>
           </div>
         </section>
@@ -226,21 +230,19 @@ function App() {
         </section>
       </main>
       <footer id="incident">
+        <ContactPrint />
         <div className="wrap footer-inner">
           <div>
             <div className="eyebrow">$INCIDENT</div>
             <p>Jupiter 2011 Incident</p>
           </div>
           <div className="footer-links">
-            {CA ? (
-              <>
-                <code>{CA}</code>
-                <button onClick={copy}>{copyState || "Copy address"}</button>
-                <a href={"https://pump.fun/coin/" + CA}>Pump.fun</a>
-                <a href={"https://dexscreener.com/solana/" + CA}>DexScreener</a>
-              </>
-            ) : null}
-            <a href={X_URL}>Project X</a>
+            <div className="contract-slot">
+              <small>Contract address</small>
+              {CA ? <><code>{CA}</code><button type="button" onClick={copy} aria-live="polite">{copyState || "Copy CA"}</button></> : <span>CA coming soon</span>}
+            </div>
+            <a href={CA ? "https://dexscreener.com/solana/" + CA : "https://dexscreener.com/solana"}>DEX Screener ↗</a>
+            <a href={CA ? "https://pump.fun/coin/" + CA : "https://pump.fun/"}>Pump.fun ↗</a>
           </div>
         </div>
       </footer>

@@ -8,11 +8,11 @@ To replace a tape with a large local download, install FFmpeg (including ffprobe
 
 The crew print comes from the supplied project artwork. The return broadcast is the @lez_az fan image archived by Know Your Meme. The manifest follows the CaseOh survivor cut.
 
-Set `VITE_CA` in Vercel and redeploy to enable the token, chart and address controls. Without an address, the footer links to the project’s X account. The share layout is at `/?og`.
+Set `VITE_CA` in Vercel and redeploy to enable the token, chart and address controls. The footer shows the pending address and links to the platforms until a mint is configured. Set VITE_X_URL to the replacement X profile and redeploy. The share layout is at `/?og`.
 
 Jupiter imagery: NASA/JPL/Space Science Institute, PIA02873.
 
-The exterior camera restores the keys recording (now indexed as **Keys O Algo**) alongside the original cabin feed. The globe uses the [2015 Hubble OPAL global map](https://svs.gsfc.nasa.gov/12021/), credited to NASA, ESA, A. Simon (GSFC), M. Wong (UC Berkeley) and G. Orton (JPL-Caltech). The plate uses an accelerated rotation for the fictional archive. The exterior feed rotates through orbit, a rush toward the cockpit glass, and the five-person portrait dissolving into the crew chase. After four passes, the return broadcast shows CaseOh alone. The shot clock and motion pause offscreen, in a hidden tab, and using the pause control. Reduced motion shows a still.
+The exterior camera restores the keys recording (now indexed as **Keys O Algo**) alongside the original cabin feed. Play tape on the exterior opens The Survivor. The globe uses the [2015 Hubble OPAL global map](https://svs.gsfc.nasa.gov/12021/), credited to NASA, ESA, A. Simon (GSFC), M. Wong (UC Berkeley) and G. Orton (JPL-Caltech). The plate uses an accelerated rotation for the fictional archive. The exterior feed rotates through orbit, a rush toward the cockpit glass, and the five-person portrait dissolving into the crew chase. After four passes, the return broadcast shows CaseOh alone. The shot clock and motion pause offscreen, in a hidden tab, and using the pause control. Reduced motion shows a still.
 
 Flight photographs uses the five supplied JPEGs in a contact sheet below the exterior camera. Each opens uncropped in the photo viewer. The keys use the entire brass silhouette clipped from the supplied pursuit still, including the face, ring, and teeth.
 

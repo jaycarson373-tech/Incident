@@ -61,7 +61,7 @@ export function Jupiter({ onPlay }: { onPlay: () => void }) {
       </button>}
     </div>
     <figcaption className="key-caption"><div><small>Keys O Algo</small><strong>Keys, keys, keys.</strong></div>
-      <button type="button" onClick={onPlay} aria-label="Play Keys O Algo"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6Z" fill="currentColor"/></svg>Play tape</button>
+      <button type="button" onClick={onPlay} aria-label="Play tape: The Survivor · CaseOh"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6Z" fill="currentColor"/></svg>Play tape</button>
     </figcaption>
   </figure>;
 }
