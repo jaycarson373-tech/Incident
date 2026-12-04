@@ -1003,3 +1003,10 @@ body:has(.print-viewer[open]){overflow:hidden}
 .scene-frame figcaption{display:flex;gap:8px;justify-content:space-between;align-items:center;color:#e0d6c9}
 .scene-frame button {min-height:44px;padding-inline:6px;color:#ffc69b;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:700px){.scene-layout {grid-template-columns:1fr;align-content:center;gap:14px;min-height:94svh;padding-block:28px}.scene-prose h2{font-size:clamp(38px,10vw,58px);margin:10px 0}.scene-prose p{font-size:15px}.scene-frame{width:100%}.scene-frame video{height:clamp(205px,48svh,490px)}.scene-prose small {font-size:11px}.scene::after{background:linear-gradient(90deg,#050608cc,#08090ba3),linear-gradient(0deg,#08090bde,transparent)}}
+.scene-lines {display:grid}
+.scene-lines p {grid-area:1/1;align-self:start}
+.scene-lines p[aria-hidden="true"] {visibility:hidden}
+.scene-switches {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.scene-switches label {min-height:44px;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.scene-switches input {margin:0;accent-color:#edbf98}
+@media(max-width:700px){.scene-frame figcaption {flex-wrap:wrap;column-gap:6px}.scene-switches{gap:8px}.scene-switches button{padding-inline:2px}}

@@ -2,7 +2,7 @@
 
 A fictional flight archive, built with React and Vite. Run `npm ci` and `npm run dev`. The production build is `npm run build`.
 
-Eight chapters play inline as the visitor scrolls. Their recordings load from public/tapes. The opening teaser is drawn from the first cabin recording.
+Eight chapters play inline as the visitor scrolls. Each passage changes at editorial cues taken from the local recording and follows the playhead when a visitor seeks. Auto-next is opt-in and moves to the following chapter once the current clip finishes. The default scroll mode leaves the reader in place. Recordings load from public/tapes.
 
 To replace a tape with a large local download, install FFmpeg (including ffprobe), then run `npm run import:tape -- <TikTok ID> "/path/to/video.mov"`. This writes a web-sized, seekable H.264/AAC MP4 to the matching tape slot and keeps the original download intact.
 
