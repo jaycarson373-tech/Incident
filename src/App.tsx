@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Receiver from "./Receiver";
 import FlightPhotos from "./FlightPhotos";
 import { Jupiter } from "./Jupiter";
 import { CA, tapes, KEYS_TAPE_ID, X_URL } from "./config";
@@ -39,11 +40,7 @@ const crew = [
 function Brand() {
   return (
     <a className="brand" href="#top" aria-label="Incident archive home">
-      <span className="mark" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-      </span>{" "}
+      <img className="crew-mark" src="/brand/crew-mark.jpg" width="44" height="44" alt="" />
       INCIDENT ARCHIVE
     </a>
   );
@@ -136,8 +133,8 @@ function App() {
         </div>
         <img
           className="share-planet"
-          src="/archive/jupiter.webp"
-          alt="Jupiter"
+          src="/brand/flight-crew.jpg"
+          alt="The Jupiter Incident crew"
         />
       </main>
     );
@@ -175,12 +172,13 @@ function App() {
                 Only CaseOh came home.
               </p>
               <p className="intro-copy">
-                At first, you can hear them joking. Then someone sees the Keys.
+                Listen to the cockpit tape. Just before the screaming, someone says it three times.
               </p>
               <button className="play-main" onClick={() => openTape(0, true)}>
                 <span aria-hidden="true">▶︎</span> Play the black box{" "}
                 <small>1:59</small>
               </button>
+              <a className="radio-link" href="#receiver">Tune the receiver</a>
             </div>
             <div className="camera-console">
               <div className="camera-switch" role="group" aria-label="Camera feed">
@@ -191,6 +189,7 @@ function App() {
             </div>
           </div>
         </section>
+        <Receiver onPlay={id => openTape(tapes.findIndex(item => item.id === id), true)} />
         <FlightPhotos />
         <section className="tapes section" id="recordings">
           <div className="wrap">
