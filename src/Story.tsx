@@ -44,7 +44,6 @@ function Scene({ chapter, index, sound, setSound, continuous, setContinuous, onE
           onEnded={e => onEnd(e.currentTarget, index)}
           onLoadedData={() => setFailed(false)} onError={() => setFailed(true)} />
         <figcaption>
-          <span>{chapter.credit ? "TikTok · @" + chapter.credit : "TikTok · Mateo’s backstory"}</span>
           <div className="scene-switches">
             <label><input type="checkbox" checked={continuous} onChange={e=>setContinuous(e.target.checked)} /> Auto-next</label>
             {failed

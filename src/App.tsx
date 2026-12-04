@@ -22,7 +22,7 @@ const crew = [
   [
     "KreekCraft",
     "On the recording",
-    "His voice appears in the early recording with Mateo, Speed and CaseOh.",
+    "His voice appears in the early recording with Mateo O Algo, Speed and CaseOh.",
     "7712999362535771414",
   ],
   [
@@ -32,7 +32,7 @@ const crew = [
     "7712711123706989855",
   ],
   [
-    "Mateo O. Algo",
+    "Mateo O Algo",
     "Before the flight",
     "The prequel follows the kid in the striped shirt who wanted to be an astronaut.",
     "7714779635241815318",

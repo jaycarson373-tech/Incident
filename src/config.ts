@@ -14,7 +14,7 @@ export type Chapter = {
 
 export const chapters: readonly Chapter[] = [
   {
-    id: "7714779635241815318", title: "Mateo", when: "Before the flight", art: "classroom.webp",
+    id: "7714779635241815318", title: "Mateo O Algo", when: "Before the flight", art: "classroom.webp",
     line: "The teacher asks what he wants to be. The boy in the striped shirt wants to be an astronaut.",
   },
   {
