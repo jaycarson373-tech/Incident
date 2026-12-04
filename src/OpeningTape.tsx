@@ -1,18 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const visitKey = "incident.title-film.seen";
-export function shouldOpenTape() {
-  if (location.hash && location.hash !== "#top") return false;
-  try { return sessionStorage.getItem(visitKey) !== "yes"; } catch { return true; }
-}
-
 export default function OpeningTape({ onClose }: { onClose: (ended: boolean) => void }) {
   const video = useRef<HTMLVideoElement>(null);
-  const [muted, setMuted] = useState(true);
-  const [action, setAction] = useState("Turn sound on");
+  const [muted, setMuted] = useState(false);
+  const [action, setAction] = useState("Play with sound");
   const close = useCallback((ended: boolean) => {
     video.current?.pause();
-    try { sessionStorage.setItem(visitKey, "yes"); } catch { /* Private browsing */ }
     onClose(ended);
   }, [onClose]);
 
@@ -23,9 +16,20 @@ export default function OpeningTape({ onClose }: { onClose: (ended: boolean) => 
       setAction("Play film");
       return;
     }
-    void reel.play().catch((err: DOMException) => {
-      if (err.name !== "AbortError") setAction("Play film");
-    });
+    let active = true;
+    async function start(reel: HTMLVideoElement) {
+      try { await reel.play(); }
+      catch (error) {
+        if (!active || (error as DOMException).name === "AbortError") return;
+        if ((error as DOMException).name !== "NotAllowedError") { setAction("Retry playback"); return; }
+        reel.muted = true;
+        setMuted(true);
+        try { await reel.play(); }
+        catch { if (active) setAction("Play film"); }
+      }
+    }
+    void start(reel);
+    return () => { active = false; };
   }, []);
 
   useEffect(() => {
@@ -38,8 +42,9 @@ export default function OpeningTape({ onClose }: { onClose: (ended: boolean) => 
     const reel = video.current;
     if (!reel) return;
     if (reel.error) reel.load();
+    if (reel.muted) reel.currentTime = 0;
     reel.muted = false;
-    try { await reel.play(); setAction("Turn sound on"); }
+    try { await reel.play(); setAction("Play with sound"); }
     catch { setAction("Retry playback"); }
   }
 
@@ -56,7 +61,7 @@ export default function OpeningTape({ onClose }: { onClose: (ended: boolean) => 
     </div>
     <div className="screening-footer">
       <div><small>Jupiter expedition / 2011</small><strong>Opening film</strong></div>
-      {muted || action !== "Turn sound on" ? <button onClick={() => void enableSound()}>{action}</button> : <span className="sound-status">Sound on</span>}
+      {muted || action !== "Play with sound" ? <button onClick={() => void enableSound()}>{action}</button> : <span className="sound-status">Sound on</span>}
     </div>
   </main>;
 }

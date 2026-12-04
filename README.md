@@ -2,7 +2,7 @@
 
 A fictional flight archive, built with React and Vite. Run `npm ci` and `npm run dev`. The production build is `npm run build`.
 
-Six clips play through the native video controls. The selected tape loads from public/tapes. The opening teaser is drawn from the first cabin recording.
+Eight chapters play inline as the visitor scrolls. Their recordings load from public/tapes. The opening teaser is drawn from the first cabin recording.
 
 To replace a tape with a large local download, install FFmpeg (including ffprobe), then run `npm run import:tape -- <TikTok ID> "/path/to/video.mov"`. This writes a web-sized, seekable H.264/AAC MP4 to the matching tape slot and keeps the original download intact.
 
@@ -16,7 +16,6 @@ The exterior camera restores the keys recording (now indexed as **Keys O Algo**)
 
 Flight photographs uses the five supplied JPEGs in a contact sheet below the exterior camera. Each opens uncropped in the photo viewer. The rotating planet’s keys use the face detail from the surface chase still.
 
-The shortwave receiver at `/#receiver` is a fictional tuning puzzle. Three peaks on its spectrum lead to existing cabin, Keys O Algo and return tapes. The range accepts arrow keys, and Seek steps through the same stations on touch. Finding all three opens a departure/return comparison for this visit. The scope is an original procedural SVG. The design pass consulted [21st](https://21st.dev/) and [React Bits](https://reactbits.dev/text-animations/decrypted-text) for reveal interactions. No third-party component code or new media downloads are required.
 The project logo is the owner-supplied cabin portrait. The header and tab icon use small derivatives of the square original used for link previews.
 
-A fresh homepage visit plays the supplied four-second Jupiter title film from its first frame. The MOV is encoded as H.264 for browser compatibility. The archive soundtrack is the original AAC stream extracted from the second supplied clip. It loops after the title ends, pauses during archive recordings and offers a Play music control where browsers require a gesture. Skip opens the archive quietly. Reduced-motion visitors can start the title manually.
+Every page load starts with the supplied four-second Jupiter title film. It attempts audible playback first. If the browser requires a gesture, it starts muted and Play with sound restarts it from frame one. The MOV is encoded as H.264 for browser compatibility. The archive soundtrack is the original AAC stream extracted from the second supplied clip. It loops after the title ends, pauses during archive recordings and offers a Play music control where browsers require a gesture. Skip opens the archive quietly. Reduced-motion visitors can start the title manually.
