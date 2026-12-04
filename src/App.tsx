@@ -28,7 +28,7 @@ const crew = [
   [
     "Joe Bartolozzi",
     "The accused",
-    "Two editors tell the betrayal differently. One blames Joe. The other takes his side.",
+    "The crew call Joe’s name in the recording of the accusation.",
     "7712711123706989855",
   ],
   [
@@ -98,7 +98,7 @@ function Transmission({ onOpen }: { onOpen: () => void }) {
 function App() {
   const [screening, setScreening] = useState(true);
   const [afterFilm, setAfterFilm] = useState(false);
-  const [audibleTape, setAudibleTape] = useState("");
+  const [tapePlaying, setTapePlaying] = useState(false);
   const [camera, setCamera] = useState<"orbit" | "cabin">("orbit");
   const [copyState, setCopyState] = useState("");
   const copy = async () => {
@@ -150,7 +150,7 @@ function App() {
             <a href="#photos">Photos</a>
             <a href="#manifest">Crew</a>
             <a href="#incident">$INCIDENT</a>
-            <ArchiveMusic afterFilm={afterFilm} tapePlaying={Boolean(audibleTape)} />
+            <ArchiveMusic afterFilm={afterFilm} tapePlaying={tapePlaying} />
           </nav>
         </div>
       </header>
@@ -172,7 +172,7 @@ function App() {
                 Only CaseOh came home.
               </p>
               <a className="scroll-start" href="#recordings">Scroll through the flight <span aria-hidden="true">↓</span></a>
-              <button className="replay-intro" onClick={() => { setAudibleTape(""); setScreening(true); window.scrollTo(0, 0); }}>Replay opening</button>
+              <button className="replay-intro" onClick={() => { setTapePlaying(false); setScreening(true); window.scrollTo(0, 0); }}>Replay opening</button>
             </div>
             <div className="camera-console">
               <div className="camera-switch" role="group" aria-label="Camera feed">
@@ -183,7 +183,7 @@ function App() {
             </div>
           </div>
         </section>
-        <Story onAudible={setAudibleTape} />
+        <Story onPlayback={setTapePlaying} />
         <FlightPhotos />
         <section id="manifest" className="manifest section">
           <div className="wrap">

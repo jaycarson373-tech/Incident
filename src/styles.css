@@ -923,14 +923,10 @@ summary small,
 .camera-switch button[aria-pressed=true] {color:#ffca9c;box-shadow:inset 0 -2px #dc9363}
 .camera-console .transmission {max-width:none;margin-top:12px}
 .orbit-visual {position:relative;aspect-ratio:600/350;isolation:isolate;background:radial-gradient(ellipse at 48% 47%,#ad602324,transparent 66%)}
-.orbit-visual>svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .planet-limb {width:48%;aspect-ratio:1.06;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-9deg);overflow:hidden;border-radius:50%;background:#905f4d;box-shadow:-2px -1px 7px #bc8f6260}
 .jovian-clouds {position:absolute;inset:0 auto 0 0;width:300%;background:url("/archive/jupiter-map.jpg") left center/66.666667% 119% repeat-x;animation:jovian-turn 21s linear infinite}
 .planet-limb::after {content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 30% 27%,transparent 22%,#4a1c0b22 53%,#120d12a6 77%,#03050ae8 94%);box-shadow:inset 2px 1px 3px #ffe4b960}
 @keyframes jovian-turn {from{transform:translateX(0)}to{transform:translateX(-66.666667%)}}
-.drifting-key {animation:key-drift 8s ease-in-out infinite alternate}
-@keyframes key-drift {from{transform:translate(-5px,3px) rotate(-8deg)}to{transform:translate(7px,-5px) rotate(9deg)}}
-.orbit-plate[data-moving=false] :is(.jovian-clouds,.drifting-key){animation-play-state:paused}
 .spin-toggle {position:absolute;right:0;bottom:0;width:44px;height:44px;display:grid;place-items:center}
 .key-caption {display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-block:1px solid #514840}
 .key-caption small {display:block;color:#e8ae83;font:600 11px var(--mono);letter-spacing:.13em;text-transform:uppercase}
@@ -938,7 +934,6 @@ summary small,
 .key-caption button {min-height:44px;padding:0 12px;display:flex;align-items:center;gap:8px;border:1px solid #645348}
 .key-caption button:hover {background:#3a2920}
 @media(max-width:760px){.camera-console{max-width:580px;justify-self:center}.hero-grid{padding-top:35px;gap:20px}.key-caption{padding:9px 0}.key-caption button{padding-inline:10px}}
-@media(prefers-reduced-motion:reduce){.jovian-clouds,.drifting-key{animation:none}}
 
 .flight-photos{padding:38px 0 50px;border-block:1px solid #34302d;background:#0e1012;color:#e8e5dc;scroll-margin-top:12px}
 .photos-heading,.print-toolbar,.print-controls,.print-caption{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -961,7 +956,7 @@ body:has(.print-viewer[open]){overflow:hidden}
 
 /* The cockpit negative bleeds into the night sky behind the archive title. */
 .hero::after {
-  background: linear-gradient(90deg, #080808bf, #07070725 44%, #04060af0 77%), linear-gradient(0deg, #07090d, #090a0b9c 48%, #090a0ad1), url("/archive/stills/cockpit.jpg") left 40% / 74% auto no-repeat, url("/archive/stars.webp") repeat;
+  background: linear-gradient(90deg, #080808bf, #07070725 44%, #04060af0 77%), linear-gradient(0deg, #07090d, #090a0b9c 48%, #090a0ad1), var(--flight-negative, url("/archive/stills/cockpit.jpg")) left 40% / 74% auto no-repeat, url("/archive/stars.webp") repeat;
 }
 .hero .intro h1 em {color:#efc396}
 .crew-mark {display:block;width:44px;height:44px;border-radius:3px}
@@ -1003,10 +998,36 @@ body:has(.print-viewer[open]){overflow:hidden}
 .scene-frame figcaption{display:flex;gap:8px;justify-content:space-between;align-items:center;color:#e0d6c9}
 .scene-frame button {min-height:44px;padding-inline:6px;color:#ffc69b;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:700px){.scene-layout {grid-template-columns:1fr;align-content:center;gap:14px;min-height:94svh;padding-block:28px}.scene-prose h2{font-size:clamp(38px,10vw,58px);margin:10px 0}.scene-prose p{font-size:15px}.scene-frame{width:100%}.scene-frame video{height:clamp(205px,48svh,490px)}.scene-prose small {font-size:11px}.scene::after{background:linear-gradient(90deg,#050608cc,#08090ba3),linear-gradient(0deg,#08090bde,transparent)}}
-.scene-lines {display:grid}
-.scene-lines p {grid-area:1/1;align-self:start}
-.scene-lines p[aria-hidden="true"] {visibility:hidden}
 .scene-switches {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .scene-switches label {min-height:44px;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
 .scene-switches input {margin:0;accent-color:#edbf98}
 @media(max-width:700px){.scene-frame figcaption {flex-wrap:wrap;column-gap:6px}.scene-switches{gap:8px}.scene-switches button{padding-inline:2px}}
+
+.key-definitions {position:absolute;pointer-events:none}
+.orbit-visual {overflow:hidden}
+.exterior-shot,.orbit-path,.encounter-print,.crew-before {position:absolute;inset:0;width:100%;height:100%}
+.exterior-shot {overflow:hidden;animation:exterior-exposure 5.8s linear both}
+@keyframes exterior-exposure {0%{opacity:.78}9%,94%{opacity:1}100%{opacity:.76}}
+.encounter-print,.crew-before {object-fit:cover}
+.encounter-print {animation:camera-creep 5.8s ease-out both}
+@keyframes camera-creep {from{transform:scale(1)}to{transform:scale(1.09) translateY(-1%)}}
+.crew-before {z-index:1;object-fit:contain;background:#12100f;animation:crew-to-surface 5.8s linear both}
+@keyframes crew-to-surface {0%,22%{opacity:1}33%,100%{opacity:0}}
+.encounter-key {position:absolute;width:11%;aspect-ratio:155/249;pointer-events:none;filter:drop-shadow(1px 4px 4px #08040380)}
+.encounter-key svg {width:100%;height:100%;display:block;animation:turn-brass 4.2s linear infinite}
+@keyframes turn-brass {from{transform:perspective(320px) rotateY(0deg) rotateZ(-14deg)}to{transform:perspective(320px) rotateY(360deg) rotateZ(-14deg)}}
+.key-near {left:14%;top:50%;width:14%}.key-mid {left:74%;top:15%;width:9%}.key-far {left:67%;top:58%;width:5.5%}
+.key-mid svg {animation-delay:-1s;animation-direction:reverse}.key-far svg {animation-delay:-2.6s}
+[data-shot="orbit"] .encounter-key {animation:key-float 5.8s ease-in-out both}
+@keyframes key-float {from{transform:translate(-15%,14%)}to{transform:translate(37%,-18%)}}
+[data-shot="cockpit"] .encounter-key {animation:glass-run 5.8s cubic-bezier(.52,.06,.78,.84) both}
+@keyframes glass-run {0%,12%{transform:translate(42%,-34%) scale(.28)}65%{transform:translate(0,0) scale(.93)}100%{transform:translate(-72%,46%) scale(2.25)}}
+[data-shot="chase"] .encounter-key {animation:surface-run 5.8s ease-in both}
+@keyframes surface-run {0%,25%{transform:translate(160%,-65%) scale(.4)}100%{transform:translate(-170%,48%) scale(1.65)}}
+.camera-id {position:absolute;bottom:10px;left:10px;background:#080909db;color:#e9d5b8;padding:5px 8px;text-transform:uppercase;font:10px var(--mono);letter-spacing:.09em}
+.orbit-visual .spin-toggle {z-index:2;background:#060709b8}
+.orbit-plate[data-moving="false"] .exterior-shot,.orbit-plate[data-moving="false"] .exterior-shot * {animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.exterior-shot,.exterior-shot *{animation:none!important}}
+
+.hero:has([data-shot="chase"]) {--flight-negative:url("/archive/stills/surface.jpg")}
+.hero:has([data-shot="survivor"]) {--flight-negative:url("/archive/return.jpg")}
