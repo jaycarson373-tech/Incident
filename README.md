@@ -1,13 +1,9 @@
-# $INCIDENT · Jupiter 2011 Incident
+# Jupiter 2011 Incident
 
-The site for $INCIDENT. Vite + React, deployed on Vercel.
+A fictional flight archive, built with React and Vite. Run `npm ci` and `npm run dev`. The production build is `npm run build`.
 
-- `src/config.ts`: ticker, X link, TikTok video IDs for the evidence locker, crew photo path.
-- Contract address: set `VITE_CA` in Vercel's environment variables and redeploy. The buy, DexScreener and copy buttons pick it up.
-- Crew photo: add `public/crew.jpg` and it appears in the memorial.
-- Link preview: `public/og.png` is a screenshot of `/?og` at 1200×630.
+The archive uses nine credited TikTok player links. Edit the recording order, handles, IDs and captions in `src/config.ts`. The posters load locally. Selecting a recording loads the official TikTok player, with a direct link to the original below.
 
-```bash
-npm install
-npm run dev
-```
+The crew print comes from the supplied project artwork. The return broadcast is the @lez_az fan image archived by Know Your Meme. The manifest follows the CaseOh survivor cut.
+
+Set `VITE_CA` in Vercel and redeploy to enable the token, chart and address controls. Without an address, the footer links to the project’s X account. The share layout is at `/?og`.
