@@ -932,3 +932,30 @@ summary small,
   text-transform: uppercase;
   letter-spacing: 0.09em;
 }
+
+/* Exterior camera. The cloud map turns beneath a fixed limb and terminator. */
+.hero::before {display:none}
+.hero::after {background-image:linear-gradient(90deg,#030509ef,#04060b65),url("/archive/stars.webp");background-size:auto,500px}
+.camera-console {width:100%;max-width:580px;min-width:0;justify-self:end}
+.camera-switch {display:flex;border-bottom:1px solid #514840;gap:20px}
+.camera-switch button,.spin-toggle,.key-caption button {color:#ddd6cb;background:none;border:0;font:600 12px var(--mono);cursor:pointer}
+.camera-switch button {padding:12px 2px;min-height:44px;color:#b1aaa3}
+.camera-switch button[aria-pressed=true] {color:#ffca9c;box-shadow:inset 0 -2px #dc9363}
+.camera-console .transmission {max-width:none;margin-top:12px}
+.orbit-visual {position:relative;aspect-ratio:600/350;isolation:isolate;background:radial-gradient(ellipse at 48% 47%,#ad602324,transparent 66%)}
+.orbit-visual>svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.planet-limb {width:48%;aspect-ratio:1.06;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-9deg);overflow:hidden;border-radius:50%;background:#905f4d;box-shadow:-2px -1px 7px #bc8f6260}
+.jovian-clouds {position:absolute;inset:0 auto 0 0;width:300%;background:url("/archive/jupiter-map.jpg") left center/66.666667% 119% repeat-x;animation:jovian-turn 21s linear infinite}
+.planet-limb::after {content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 30% 27%,transparent 22%,#4a1c0b22 53%,#120d12a6 77%,#03050ae8 94%);box-shadow:inset 2px 1px 3px #ffe4b960}
+@keyframes jovian-turn {from{transform:translateX(0)}to{transform:translateX(-66.666667%)}}
+.drifting-key {animation:key-drift 8s ease-in-out infinite alternate}
+@keyframes key-drift {from{transform:translate(-5px,3px) rotate(-8deg)}to{transform:translate(7px,-5px) rotate(9deg)}}
+.orbit-plate[data-moving=false] :is(.jovian-clouds,.drifting-key){animation-play-state:paused}
+.spin-toggle {position:absolute;right:0;bottom:0;width:44px;height:44px;display:grid;place-items:center}
+.key-caption {display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-block:1px solid #514840}
+.key-caption small {display:block;color:#e8ae83;font:600 11px var(--mono);letter-spacing:.13em;text-transform:uppercase}
+.key-caption strong {display:block;color:#f3e6d2;font:500 clamp(23px,3vw,38px)/1.12 Georgia,serif;letter-spacing:-.035em;margin-top:3px}
+.key-caption button {min-height:44px;padding:0 12px;display:flex;align-items:center;gap:8px;border:1px solid #645348}
+.key-caption button:hover {background:#3a2920}
+@media(max-width:760px){.camera-console{max-width:580px;justify-self:center}.hero-grid{padding-top:35px;gap:20px}.key-caption{padding:9px 0}.key-caption button{padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){.jovian-clouds,.drifting-key{animation:none}}

@@ -1,78 +1,43 @@
-// A burning Jupiter: the cloud bands are painted once onto a seamless canvas texture that scrolls behind
-// a round mask (the planet turning), with limb shading, a flaming corona and glowing keys in orbit.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-const BANDS: [number, string][] = [
-  [0, "#3b1a10"], [0.06, "#8a4a2a"], [0.12, "#e9cfa8"], [0.2, "#c98a55"], [0.27, "#f2dcb8"], [0.34, "#9c5230"],
-  [0.4, "#e6b27a"], [0.47, "#f6e3c4"], [0.53, "#d58a4c"], [0.6, "#b05a2f"], [0.66, "#f1d6ad"], [0.73, "#c47740"],
-  [0.8, "#e9c493"], [0.87, "#8d4526"], [0.94, "#5a2614"], [1, "#2a0f08"],
-];
-const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-function bandColor(t: number) {
-  t = Math.min(1, Math.max(0, t));
-  for (let i = 1; i < BANDS.length; i++) {
-    if (t <= BANDS[i][0]) {
-      const [a, ca] = BANDS[i - 1], [b, cb] = BANDS[i], k = (t - a) / (b - a), A = hex(ca), B = hex(cb);
-      return A.map((v, j) => v + (B[j] - v) * k);
-    }
-  }
-  return hex(BANDS[BANDS.length - 1][1]);
+function Key({ x, y, delay, angle }: { x: number; y: number; delay: string; angle: number }) {
+  return <g transform={`translate(${x} ${y}) rotate(${angle})`}>
+    <g className="drifting-key" style={{ animationDelay: delay }}>
+      <path d="M-21-6 -16-11 -9-11 -4-6 -4 0 -10 6 -16 6 -21 1Z M-16-4 -13-7 -10-7 -8-5 -8-2 -12 2 -15 2 -17 0Z M-5-4H18V5H14V0H10V4H6V-1H-5Z" fillRule="evenodd" fill="url(#key-metal)" stroke="#fff0bd" strokeWidth=".65" />
+    </g>
+  </g>;
 }
 
-let cached: string | null = null;
-/** Seamless (left-right) band texture with turbulence and the Great Red Spot, burning orange. */
-function texture() {
-  if (cached) return cached;
-  const W = 1024, H = 512, c = document.createElement("canvas");
-  c.width = W; c.height = H;
-  const g = c.getContext("2d")!, img = g.createImageData(W, H), d = img.data;
-  const TAU = Math.PI * 2;
-  for (let y = 0; y < H; y++) {
-    for (let x = 0; x < W; x++) {
-      const u = x / W;
-      const wob = 7 * Math.sin(TAU * 3 * u + y * 0.09) + 4 * Math.sin(TAU * 7 * u + y * 0.21) + 2.2 * Math.sin(TAU * 17 * u + y * 0.5);
-      const [r, gg, b] = bandColor((y + wob) / H);
-      const grain = (Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1 * 10;
-      const i = (y * W + x) * 4;
-      d[i] = Math.min(255, r * 1.04 + grain + 12); d[i + 1] = Math.min(255, gg * 0.9 + grain); d[i + 2] = Math.min(255, b * 0.78 + grain); d[i + 3] = 255;
-    }
-  }
-  g.putImageData(img, 0, 0);
-  // the Great Red Spot, glowing like an eye
-  for (const dx of [0, -W]) {
-    const cx = 720 + dx, cy = 318;
-    const spot = g.createRadialGradient(cx, cy, 2, cx, cy, 70);
-    spot.addColorStop(0, "rgba(255,226,150,1)"); spot.addColorStop(0.25, "rgba(255,120,40,0.95)");
-    spot.addColorStop(0.6, "rgba(196,34,18,0.85)"); spot.addColorStop(1, "rgba(120,20,10,0)");
-    g.save(); g.translate(cx, cy); g.scale(1.7, 1); g.translate(-cx, -cy);
-    g.fillStyle = spot; g.beginPath(); g.arc(cx, cy, 70, 0, TAU); g.fill(); g.restore();
-  }
-  cached = c.toDataURL("image/jpeg", 0.86);
-  return cached;
-}
-
-const Key = () => (
-  <svg viewBox="0 0 64 24" width="44" height="17" aria-hidden="true">
-    <circle cx="11" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="4" />
-    <path d="M20 10h40v4h-6v6h-5v-6h-5v4h-5v-4H20z" fill="currentColor" />
-  </svg>
-);
-
-export function Jupiter({ className = "" }: { className?: string }) {
-  const [tex, setTex] = useState<string | null>(null);
-  useEffect(() => { setTex(texture()); }, []);
-  return (
-    <div className={`jupiter-wrap ${className}`} aria-hidden="true">
-      <div className="orbits">
-        {[0, 1, 2, 3, 4].map((i) => (
-          <div key={i} className={`orbit o${i}`}><span className="key"><Key /></span></div>
-        ))}
-      </div>
-      <div className="corona c1" />
-      <div className="corona c2" />
-      <div className="planet" style={tex ? { backgroundImage: `url(${tex})` } : undefined}>
-        <div className="shade" />
-      </div>
+export function Jupiter({ onPlay }: { onPlay: () => void }) {
+  const scene = useRef<HTMLElement>(null);
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [reduce, setReduce] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
+  useEffect(() => {
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduce(motion.matches);
+    let inView = false;
+    const sync = () => setVisible(inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); });
+    if (scene.current) observer.observe(scene.current);
+    motion.addEventListener("change", update);
+    document.addEventListener("visibilitychange", sync);
+    return () => { observer.disconnect(); motion.removeEventListener("change", update); document.removeEventListener("visibilitychange", sync); };
+  }, []);
+  return <figure ref={scene} className="orbit-plate" data-moving={visible && !paused && !reduce}>
+    <div className="orbit-visual">
+      <div className="planet-limb" role="img" aria-label="Jupiter’s rotating cloud bands with three brass keys in orbit"><div className="jovian-clouds" /></div>
+      <svg viewBox="0 0 600 350" aria-hidden="true">
+        <defs><linearGradient id="key-metal" x2=".3" y2="1"><stop stopColor="#fff1bd"/><stop offset=".45" stopColor="#e5af6c"/><stop offset="1" stopColor="#965631"/></linearGradient></defs>
+        <ellipse cx="300" cy="178" rx="244" ry="61" transform="rotate(-17 300 178)" fill="none" stroke="#c79562" strokeWidth=".9" strokeDasharray="2 6" opacity=".65"/>
+        <Key x={83} y={242} angle={-27} delay="-1s"/><Key x={478} y={93} angle={20} delay="-4s"/><Key x={409} y={199} angle={-51} delay="-7s"/>
+      </svg>
+      {!reduce && <button type="button" className="spin-toggle" aria-label={paused ? "Resume Jupiter rotation" : "Pause Jupiter rotation"} onClick={() => setPaused(!paused)}>
+        <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">{paused ? <path d="M6 3l10 7-10 7z" fill="currentColor"/> : <path d="M7 4v12m6-12v12" stroke="currentColor" strokeWidth="3"/>}</svg>
+      </button>}
     </div>
-  );
+    <figcaption className="key-caption"><div><small>Keys O Algo</small><strong>Keys, keys, keys.</strong></div>
+      <button type="button" onClick={onPlay} aria-label="Play Keys O Algo"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6Z" fill="currentColor"/></svg>Play tape</button>
+    </figcaption>
+  </figure>;
 }

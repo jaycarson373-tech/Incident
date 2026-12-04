@@ -11,6 +11,7 @@ type Tape = {
   note: string;
   src?: string;
 };
+export const KEYS_TAPE_ID = "7711115980126047510";
 export const tapes: readonly Tape[] = [
   {
     id: "7712999362535771414",
@@ -46,5 +47,12 @@ export const tapes: readonly Tape[] = [
     duration: "0:17",
     chapter: "Return broadcast",
     note: "Five people in the crew photograph. Only CaseOh makes it back for the cameras.",
+  },
+  {
+    id: KEYS_TAPE_ID,
+    title: "Keys O Algo",
+    duration: "0:23",
+    chapter: "The keys",
+    note: "Keys, keys, keys. Listen to the cabin recording.",
   },
 ];

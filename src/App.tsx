@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { CA, tapes, X_URL } from "./config";
+import { Jupiter } from "./Jupiter";
+import { CA, tapes, KEYS_TAPE_ID, X_URL } from "./config";
 
 const crew = [
   [
@@ -98,6 +99,7 @@ function Transmission({ onOpen }: { onOpen: () => void }) {
   );
 }
 function App() {
+  const [camera, setCamera] = useState<"orbit" | "cabin">("orbit");
   const [selected, setSelected] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [failedTape, setFailedTape] = useState("");
@@ -178,7 +180,13 @@ function App() {
                 <small>1:59</small>
               </button>
             </div>
-            <Transmission onOpen={() => openTape(0, true)} />
+            <div className="camera-console">
+              <div className="camera-switch" role="group" aria-label="Camera feed">
+                <button type="button" aria-pressed={camera === "orbit"} onClick={() => setCamera("orbit")}>Exterior</button>
+                <button type="button" aria-pressed={camera === "cabin"} onClick={() => setCamera("cabin")}>Cabin feed</button>
+              </div>
+              {camera === "orbit" ? <Jupiter onPlay={() => openTape(tapes.findIndex(t => t.id === KEYS_TAPE_ID), true)} /> : <Transmission onOpen={() => openTape(0, true)} />}
+            </div>
           </div>
         </section>
         <section className="tapes section" id="recordings">
