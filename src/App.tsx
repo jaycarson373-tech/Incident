@@ -230,7 +230,6 @@ function App() {
           <div>
             <div className="eyebrow">$INCIDENT</div>
             <p>Jupiter 2011 Incident</p>
-            <small>A fan archive of the fictional expedition.</small>
           </div>
           <div className="footer-links">
             {CA ? (
