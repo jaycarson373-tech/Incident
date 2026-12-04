@@ -182,3 +182,37 @@ p.ca { cursor: default; display: block; text-align: center; }
 .tapes { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 @media (max-width: 1100px) { .tapes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .tapes { grid-template-columns: 1fr 1fr; } }
+
+/* evidence viewer: one tape at a time */
+.viewer { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 28px; align-items: start; justify-content: center; }
+.viewer-main { display: grid; gap: 8px; }
+.viewer-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.8rem; color: var(--grey); letter-spacing: 0.06em; }
+.viewer-head .vcr { font-size: 1.15rem; }
+.screen { position: relative; aspect-ratio: 9 / 16.6; background: #050505; border: 1px solid #222; overflow: hidden; }
+.screen iframe, .screen video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; background: #000; }
+.screen.own::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px); }
+.own-label { position: absolute; left: 8px; bottom: 8px; font-size: 0.72rem; color: rgba(255, 255, 255, 0.8); pointer-events: none; }
+.own-date { position: absolute; right: 10px; bottom: 4px; font-size: 1.2rem; pointer-events: none; }
+.viewer-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.95rem; }
+.viewer-nav button { background: none; border: 0; color: var(--grey); font: 0.85rem var(--sans); cursor: pointer; padding: 6px 0; }
+.viewer-nav button:hover { color: var(--white); }
+.viewer-nav span { font-weight: 700; text-align: center; }
+.tape-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #1c1c1c; }
+.tape-list button { width: 100%; display: grid; grid-template-columns: 84px 1fr auto; gap: 14px; align-items: center; padding: 14px 6px; background: none; border: 0; border-bottom: 1px solid #1c1c1c; color: var(--grey); font: 1rem var(--sans); text-align: left; cursor: pointer; }
+.tape-list button:hover { color: var(--white); background: #0a0a0a; }
+.tape-list button.on { color: var(--white); background: #111; }
+.tape-list button.on .tl-n { color: var(--red); }
+.tl-n { font: 700 0.78rem var(--mono); letter-spacing: 0.06em; }
+.tl-t { font-weight: 700; }
+.tl-l { font: 0.85rem var(--mono); }
+
+/* memorial names */
+.card-name { color: var(--white); font-size: 0.9rem; }
+.card.survivor { border-color: #444; }
+.card.survivor p { color: #ff9d2e; }
+.foot small { position: relative; color: #5f5f5f; font-size: 0.75rem; }
+
+@media (max-width: 860px) {
+  .viewer { grid-template-columns: minmax(0, 420px); }
+  .viewer-main { justify-self: center; width: 100%; }
+}

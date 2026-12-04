@@ -7,19 +7,28 @@ export const PUMP_URL = CA ? `https://pump.fun/coin/${CA}` : "https://pump.fun";
 export const DEX_URL = CA ? `https://dexscreener.com/solana/${CA}` : "";
 export const KYM_URL = "https://knowyourmeme.com/editorials/see-the-winner-of-november-2026s-meme-of-the-month";
 
-// Evidence locker. Only the bare video IDs are kept: no share links, no referral codes.
-// To add one, open the video on TikTok and copy the number after /video/.
-export const TIKTOK_IDS: string[] = [
-  "7711094386305568022", // the sole survivor (7.9M views)
-  "7712999362535771414", // full story, black box audio (7.6M)
-  "7712188634488769814", // the tragic events (6.5M)
-  "7712711123706989855", // the reason it happened (3.5M)
-  "7713536617880849686", // twenty years later (1.4M)
-  "7714785783609085185", // the betrayal (924K)
-  "7712528562791861507", // he didn't deserve it (6.6M)
-  "7711564926417980686", // the only survivor (5.8M)
-  "7711115980126047510", // the keys (4.0M)
-  "7714707126559591698", // he only wanted to be an astronaut (3.1M)
+// The tapes, in story order. TikTok ones keep only the bare video ID: no share links, no referral codes.
+// Clips you own can be dropped in public/tapes/ and listed with `src` instead: they play with no overlays.
+export type Tape = { title: string; len: string } & ({ tiktok: string } | { src: string });
+export const TAPES: Tape[] = [
+  { tiktok: "7712999362535771414", title: "Full story", len: "1:59" },
+  { tiktok: "7712188634488769814", title: "The tragic events", len: "0:46" },
+  { tiktok: "7711115980126047510", title: "The keys", len: "0:23" },
+  { tiktok: "7712711123706989855", title: "The reason it happened", len: "0:19" },
+  { tiktok: "7714785783609085185", title: "The betrayal", len: "0:28" },
+  { tiktok: "7712528562791861507", title: "He didn't deserve it", len: "0:27" },
+  { tiktok: "7711564926417980686", title: "The only survivor", len: "0:17" },
+  { tiktok: "7714707126559591698", title: "He only wanted to be an astronaut", len: "1:20" },
+  { tiktok: "7713536617880849686", title: "Twenty years later", len: "1:21" },
+];
+
+// The crew, as the tapes tell it. A null name stays redacted.
+export const CREW_CARDS: { name: string | null; state: string }[] = [
+  { name: "IShowSpeed", state: "DECEASED" },
+  { name: "Forest Waldron", state: "DECEASED" },
+  { name: "Joe Bartolozzi", state: "DECEASED · THE TRAITOR" },
+  { name: null, state: "DECEASED" },
+  { name: "CaseOh", state: "SOLE SURVIVOR" },
 ];
 
 // The crew photo. Put the image at public/crew.jpg and it shows up in the memorial.

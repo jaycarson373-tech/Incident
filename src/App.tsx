@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Fire } from "./Fire.js";
 import { Jupiter } from "./Jupiter.js";
-import { CA, CREW_PHOTO, DEX_URL, KYM_URL, PUMP_URL, TICKER, TIKTOK_IDS, X_URL } from "./config.js";
+import { CA, CREW_CARDS, CREW_PHOTO, DEX_URL, KYM_URL, PUMP_URL, TAPES, TICKER, X_URL, type Tape } from "./config.js";
 
 const XIcon = ({ size = 15 }: { size?: number }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
@@ -111,20 +111,53 @@ function Ticker() {
 }
 
 // TikTok's own player, from the bare video ID: no share link, no referral, no caption or suggestions.
-const player = (id: string) => `https://www.tiktok.com/player/v1/${id}?music_info=0&description=0&rel=0&controls=1&progress_bar=1&play_button=1&volume_control=1&fullscreen_button=1&timestamp=0&loop=1&native_context_menu=0`;
+const player = (id: string, autoplay: boolean) => `https://www.tiktok.com/player/v1/${id}?autoplay=${autoplay ? 1 : 0}&music_info=0&description=0&rel=0&controls=1&progress_bar=1&play_button=1&volume_control=1&fullscreen_button=1&timestamp=1&loop=1&native_context_menu=0`;
+const n2 = (i: number) => String(i + 1).padStart(2, "0");
+
+function Screen({ tape, i, autoplay }: { tape: Tape; i: number; autoplay: boolean }) {
+  if ("src" in tape) return (
+    <div className="screen own">
+      <video key={tape.src} src={tape.src} controls playsInline loop autoPlay={autoplay} preload="metadata" />
+      <span className="own-label">retrieved footage {i + 1}</span>
+      <span className="vcr own-date">NOV 13 2011</span>
+    </div>
+  );
+  return (
+    <div className="screen">
+      <iframe key={tape.tiktok} src={player(tape.tiktok, autoplay)} title={`Tape ${n2(i)}: ${tape.title}`} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="no-referrer" />
+    </div>
+  );
+}
+
 function Footage() {
+  const [cur, setCur] = useState(0);
+  const [picked, setPicked] = useState(false);
+  const tape = TAPES[cur];
+  const go = (i: number) => { setCur((i + TAPES.length) % TAPES.length); setPicked(true); };
   return (
     <section className="block" id="footage">
       <Cap>RETRIEVED FOOTAGE</Cap>
-      <div className="tapes">
-        {TIKTOK_IDS.map((id, i) => (
-          <figure className="tape" key={id}>
-            <div className="tape-frame">
-              <iframe src={player(id)} title={`Retrieved footage ${i + 1}`} loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="no-referrer" />
-            </div>
-            <figcaption>retrieved footage {i + 1}</figcaption>
-          </figure>
-        ))}
+      <div className="viewer">
+        <div className="viewer-main">
+          <div className="viewer-head"><span>TAPE {n2(cur)} / {n2(TAPES.length - 1)}</span><span className="vcr">NOV 13 2011</span></div>
+          <Screen tape={tape} i={cur} autoplay={picked} />
+          <div className="viewer-nav">
+            <button onClick={() => go(cur - 1)} aria-label="Previous tape">◀ prev</button>
+            <span>{tape.title}</span>
+            <button onClick={() => go(cur + 1)} aria-label="Next tape">next ▶</button>
+          </div>
+        </div>
+        <ol className="tape-list">
+          {TAPES.map((t, i) => (
+            <li key={i}>
+              <button className={i === cur ? "on" : ""} onClick={() => go(i)}>
+                <span className="tl-n">TAPE {n2(i)}</span>
+                <span className="tl-t">{t.title}</span>
+                <span className="tl-l">{t.len}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
@@ -183,10 +216,10 @@ function Memorial() {
     <section className="block" id="crew">
       {ok && <img className="crew-photo" src={CREW_PHOTO} alt="The crew before launch" onError={() => setOk(false)} />}
       <div className="cards">
-        {["DECEASED", "DECEASED", "DECEASED", "DECEASED", "SOLE SURVIVOR"].map((state, i) => (
-          <div className="card" key={i}>
+        {CREW_CARDS.map((c, i) => (
+          <div className={`card ${c.state === "SOLE SURVIVOR" ? "survivor" : ""}`} key={i}>
             <div className="card-face" aria-hidden="true"><Astronaut /></div>
-            <p><span className="redact">██████ ███████</span><br />{state}</p>
+            <p>{c.name ? <span className="card-name">{c.name.toUpperCase()}</span> : <span className="redact">██████ ███████</span>}<br />{c.state}</p>
           </div>
         ))}
       </div>
@@ -204,7 +237,6 @@ function Buy() {
       <Cap>${TICKER}</Cap>
       <CopyCA />
       <div className="ctas">
-        <a className="btn" href={PUMP_URL} target="_blank" rel="noreferrer">pump.fun</a>
         {DEX_URL && <a className="btn line" href={DEX_URL} target="_blank" rel="noreferrer">DexScreener</a>}
         <a className="btn line" href={X_URL} target="_blank" rel="noreferrer"><XIcon /> @jupiteronpf</a>
       </div>
@@ -234,7 +266,8 @@ export default function App() {
       <footer className="foot">
         <Fire mode="embers" density={0.5} className="foot-fire" />
         <p>nobody was supposed to lose the keys.</p>
-        <nav><a href={X_URL} target="_blank" rel="noreferrer">X</a><a href={PUMP_URL} target="_blank" rel="noreferrer">pump.fun</a>{DEX_URL && <a href={DEX_URL} target="_blank" rel="noreferrer">DexScreener</a>}<a href={KYM_URL} target="_blank" rel="noreferrer">Know Your Meme</a></nav>
+        <nav><a href={X_URL} target="_blank" rel="noreferrer">X</a>{DEX_URL && <a href={DEX_URL} target="_blank" rel="noreferrer">DexScreener</a>}<a href={KYM_URL} target="_blank" rel="noreferrer">Know Your Meme</a></nav>
+        <small>Fan-made tribute to the meme. Not affiliated with anyone named or shown.</small>
       </footer>
     </>
   );
