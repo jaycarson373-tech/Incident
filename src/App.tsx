@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CA, tapes, X_URL } from "./config";
 
 const crew = [
@@ -6,7 +6,7 @@ const crew = [
     "CaseOh",
     "The survivor",
     "In the return broadcast, reporters crowd around the only astronaut to come home.",
-    8,
+    4,
   ],
   [
     "IShowSpeed",
@@ -17,20 +17,20 @@ const crew = [
   [
     "KreekCraft",
     "On the recording",
-    "Also credited as Forest Waldron. His voice appears in the early cut with Mateo, Speed and CaseOh.",
+    "His voice appears in the early recording with Mateo, Speed and CaseOh.",
     0,
   ],
   [
     "Joe Bartolozzi",
     "The accused",
     "Two editors tell the betrayal differently. One blames Joe. The other takes his side.",
-    3,
+    1,
   ],
   [
     "Mateo O. Algo",
     "Before the flight",
     "The prequel follows the kid in the striped shirt who wanted to be an astronaut.",
-    5,
+    2,
   ],
 ] as const;
 
@@ -46,20 +46,55 @@ function Brand() {
     </a>
   );
 }
-function Photograph() {
+function Transmission({ onOpen }: { onOpen: () => void }) {
+  const [motion, setMotion] = useState(false);
+  const [ended, setEnded] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setMotion(!query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
   return (
-    <figure className="photo">
-      <div className="photo-edge">
-        <img
-          src="/archive/crew-print.webp"
-          alt="Fan-made crew photograph showing five streamers together in spacesuits"
-        />
+    <div className="transmission">
+      <div className="feed-header">
+        <span>BLACK BOX / CAM 01</span>
+        <span>▰ REC</span>
       </div>
-      <figcaption>
+      <button
+        className="feed-screen"
+        onClick={onOpen}
+        aria-label="Open the full black-box recording"
+      >
+        {motion && !ended ? (
+          <video
+            muted
+            autoPlay
+            playsInline
+            onEnded={() => setEnded(true)}
+            onError={() => setEnded(true)}
+            preload="metadata"
+            poster="/archive/transmission.webp"
+            src="/archive/transmission.mp4"
+            aria-hidden="true"
+          />
+        ) : (
+          <img src="/archive/transmission.webp" alt="" />
+        )}
+        {(ended || !motion) && (
+          <span className="feed-warning">
+            The following recording may be uncomfortable to watch.
+            <small>Play the full tape</small>
+          </span>
+        )}
+        <span className="feed-caption">CABIN FEED</span>
+      </button>
+      <div className="feed-footer">
         <span>JUPITER EXPEDITION</span>
         <span>2011</span>
-      </figcaption>
-    </figure>
+      </div>
+    </div>
   );
 }
 function App() {
@@ -68,7 +103,6 @@ function App() {
   const [failedTape, setFailedTape] = useState("");
   const [copyState, setCopyState] = useState("");
   const tape = tapes[selected];
-  const original = "https://www.tiktok.com/@" + tape.by + "/video/" + tape.id;
   const openTape = (index: number, fromOtherSection = false) => {
     setSelected(index);
     setPlaying(true);
@@ -97,7 +131,11 @@ function App() {
           </h1>
           <p>Five aboard. One returned.</p>
         </div>
-        <Photograph />
+        <img
+          className="share-planet"
+          src="/archive/jupiter.webp"
+          alt="Jupiter"
+        />
       </main>
     );
   return (
@@ -120,7 +158,7 @@ function App() {
           <div className="wrap hero-grid">
             <div className="intro">
               <div className="eyebrow">
-                <b /> Fictional flight archive
+                <b /> Flight recorder &nbsp;/&nbsp; 2011
               </div>
               <h1>
                 The Jupiter
@@ -133,20 +171,14 @@ function App() {
                 Only CaseOh came home.
               </p>
               <p className="intro-copy">
-                The last recording starts with the crew talking over each other.
-                Then someone sees the Keys.
+                At first, you can hear them joking. Then someone sees the Keys.
               </p>
               <button className="play-main" onClick={() => openTape(0, true)}>
                 <span aria-hidden="true">▶︎</span> Play the black box{" "}
                 <small>1:59</small>
               </button>
             </div>
-            <div className="evidence">
-              <Photograph />
-              <div className="photo-label">
-                <span>FIG. 01</span> Crew photograph, before departure.
-              </div>
-            </div>
+            <Transmission onOpen={() => openTape(0, true)} />
           </div>
         </section>
         <section className="tapes section" id="recordings">
@@ -180,7 +212,7 @@ function App() {
                       key={tape.id}
                       src={tape.src ?? "/tapes/" + tape.id + ".mp4"}
                       poster={"/archive/" + tape.id + ".webp"}
-                      aria-label={tape.title + " by @" + tape.by}
+                      aria-label={tape.title}
                       controls
                       playsInline
                       autoPlay
@@ -206,12 +238,9 @@ function App() {
                   <p>{tape.note}</p>
                   {failedTape === tape.id && (
                     <p role="status">
-                      This tape could not load. Open the original below.
+                      This tape could not load. Refresh to try again.
                     </p>
                   )}
-                  <a href={original} target="_blank" rel="noreferrer">
-                    Original edit by @{tape.by}
-                  </a>
                 </div>
                 <div className="tape-controls">
                   <button
@@ -250,13 +279,35 @@ function App() {
                       />
                       <span className="tape-name">
                         {t.title}
-                        <small>@{t.by}</small>
+                        <small>{t.chapter}</small>
                       </span>
                       <span className="duration">{t.duration}</span>
                     </button>
                   </li>
                 ))}
               </ol>
+            </div>
+          </div>
+        </section>
+        <section className="mateo-section" aria-labelledby="mateo-title">
+          <div className="wrap mateo-feature">
+            <img
+              src="/archive/classroom.webp"
+              alt="Mateo raises his hand in class before the Jupiter mission"
+              loading="lazy"
+            />
+            <div>
+              <div className="eyebrow">
+                <b /> Before the mission
+              </div>
+              <h2 id="mateo-title">Mateo O. Algo.</h2>
+              <p>
+                Before the spacesuit, there was a kid in a striped shirt raising
+                his hand in class. He wanted to be an astronaut.
+              </p>
+              <button className="story-link" onClick={() => openTape(2, true)}>
+                Play Mateo’s backstory <small>0:59</small>
+              </button>
             </div>
           </div>
         </section>
@@ -269,8 +320,7 @@ function App() {
               The crew<span>.</span>
             </h2>
             <p className="dek">
-              The edits cast five familiar faces. This collection follows the
-              version with CaseOh as the sole survivor.
+              Five names on the manifest. One face in the return broadcast.
             </p>
             <div className="manifest-grid" id="crew">
               <figure className="report">
@@ -280,7 +330,7 @@ function App() {
                   alt="Mock news broadcast showing CaseOh alone in a spacesuit after the mission"
                 />
                 <figcaption>
-                  FIG. 02 &nbsp; The return broadcast. Fan image by @lez_az.
+                  Return broadcast / CaseOh arrives back on Earth.
                 </figcaption>
               </figure>
               <div className="roll">
@@ -317,10 +367,7 @@ function App() {
                 <a href={"https://dexscreener.com/solana/" + CA}>DexScreener</a>
               </>
             ) : null}
-            <a href="https://knowyourmeme.com/editorials/see-the-winner-of-november-2026s-meme-of-the-month">
-              Meme history
-            </a>
-            <a href={X_URL}>@jupiteronpf on X</a>
+            <a href={X_URL}>Project X</a>
           </div>
         </div>
       </footer>

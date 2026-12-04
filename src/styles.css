@@ -663,3 +663,272 @@ details[open] summary:after {
   min-height: 0;
   object-fit: contain;
 }
+
+/* Flight recorder at night. */
+:root {
+  --paper: #040609;
+  --ink: #e6e8eb;
+  --light: #e6e8eb;
+  --red: #fa8967;
+  --rule: #2e343b;
+  --dark: #06080b;
+  background: #040609;
+  color: var(--light);
+}
+header,
+footer {
+  background: #05070a;
+  border-bottom: 1px solid #262a31;
+}
+.hero,
+.og {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: #020306;
+}
+.hero::before,
+.og::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: url("/archive/jupiter.webp");
+  background-size: clamp(660px, 85vw, 1500px) auto;
+  background-position: right -16vw top -28vw;
+  background-repeat: no-repeat;
+  opacity: 0.7;
+  filter: saturate(0.7);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(90deg, #030509f5, transparent 75%),
+    linear-gradient(0deg, #04070a, transparent 60%), url("/archive/stars.webp");
+  background-size: auto, auto, 500px;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+.hero-grid {
+  padding: clamp(72px, 9vw, 140px) 0 clamp(55px, 6vw, 96px);
+  grid-template-columns: 1fr 0.88fr;
+  gap: 6vw;
+}
+.intro h1,
+.og h1,
+h2,
+.viewer-copy h3,
+.mateo-feature h2,
+.footer-inner p {
+  font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+}
+.intro h1,
+.og h1 {
+  font-size: clamp(76px, 8.4vw, 130px);
+  line-height: 0.86;
+}
+.intro h1 em,
+.og em {
+  color: #e4e7ea;
+  font-style: normal;
+  font-weight: 800;
+}
+.hero .eyebrow,
+.feed-header,
+.feed-footer,
+.og small {
+  color: #c5cbd2;
+}
+.hero .eyebrow b {
+  background: #ff805d;
+}
+.standfirst {
+  font:
+    500 clamp(20px, 2vw, 28px) / 1.25 Arial,
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+.intro-copy,
+.manifest .dek,
+summary small,
+.report figcaption {
+  color: #b2b8c1;
+}
+.play-main {
+  background: #ede5d7;
+  color: #131413;
+  border-radius: 2px;
+}
+.play-main:hover {
+  background: #ffd4be;
+}
+.play-main span {
+  color: #893520;
+}
+.transmission {
+  align-self: end;
+  width: 100%;
+  max-width: 490px;
+  justify-self: end;
+  background: #06080b;
+  border: 1px solid #41464b;
+  box-shadow: 0 15px 55px #0009;
+}
+.feed-header,
+.feed-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 600 12px var(--mono);
+  letter-spacing: 0.1em;
+  padding: 11px 13px;
+}
+.feed-header span:last-child {
+  color: var(--red);
+}
+.feed-footer {
+  color: #959fa9;
+  border-top: 1px solid #33383e;
+}
+.feed-screen {
+  border: 0;
+  padding: 0;
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: black;
+  color: white;
+}
+.feed-screen video,
+.feed-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.feed-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #01040866, transparent 45%),
+    repeating-linear-gradient(0deg, transparent 0 3px, #0002 3px 4px);
+  pointer-events: none;
+}
+.feed-caption {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  z-index: 1;
+  font: 12px var(--mono);
+  letter-spacing: 0.1em;
+  text-shadow: 1px 1px 3px black;
+}
+.mateo-section,
+.manifest {
+  background: #080b10;
+  border-top: 1px solid #2a3038;
+}
+.mateo-feature {
+  display: grid;
+  grid-template-columns: 0.88fr 1fr;
+  align-items: center;
+  gap: clamp(25px, 5vw, 90px);
+  padding: clamp(42px, 5vw, 82px) 0;
+}
+.mateo-feature img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border: 1px solid #34383d;
+}
+.mateo-feature p {
+  color: #c8ccd1;
+  max-width: 42ch;
+  font-size: 17px;
+  line-height: 1.48;
+}
+.story-link {
+  margin-top: 18px;
+  color: var(--light);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #8e9aa5;
+  padding: 5px 0;
+}
+.story-link small {
+  font-family: var(--mono);
+  color: #b4bcc6;
+  margin-left: 12px;
+}
+.report img {
+  border: 1px solid #434951;
+}
+.poster span {
+  color: #16191d;
+}
+.share-planet {
+  width: 100%;
+  display: block;
+}
+@media (max-width: 760px) {
+  .hero-grid,
+  .mateo-feature {
+    grid-template-columns: 1fr;
+  }
+  .hero-grid {
+    gap: 30px;
+    padding: 43px 0 35px;
+  }
+  .hero::before {
+    background-size: 670px auto;
+    background-position: left 23vw top -250px;
+  }
+  .hero::after {
+    background-image:
+      linear-gradient(90deg, #030509b5, transparent),
+      linear-gradient(0deg, #04070a, transparent 62%),
+      url("/archive/stars.webp");
+  }
+  .transmission {
+    max-width: 100%;
+  }
+  .intro h1 {
+    font-size: clamp(70px, 15vw, 105px);
+  }
+  .mateo-feature {
+    gap: 20px;
+  }
+  .feed-header,
+  .feed-footer {
+    padding: 9px 11px;
+  }
+}
+.feed-warning {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8% 14%;
+  background: #020406c7;
+  color: #e2e4e7;
+  font: clamp(16px, 1.65vw, 22px) / 1.35 var(--mono);
+  text-wrap: balance;
+}
+.feed-warning small {
+  display: block;
+  font: 12px var(--mono);
+  color: #f5a78a;
+  margin-top: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
