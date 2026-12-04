@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import ArchiveMusic from "./ArchiveMusic";
 import OpeningTape from "./OpeningTape";
 import Story, { jumpToChapter } from "./Story";
+import TokenFile from "./TokenFile";
 import ContactPrint from "./ContactPrint";
 import FlightPhotos from "./FlightPhotos";
 import { Jupiter } from "./Jupiter";
-import { CA, BLACK_BOX, SURVIVOR, X_URL, X_COMMUNITY_URL } from "./config";
+import { CA, BUY_URL, CHART_URL, chapters, BLACK_BOX, SURVIVOR, X_URL, X_COMMUNITY_URL } from "./config";
 
 const crew = [
   [
@@ -101,15 +102,6 @@ function App() {
   const [afterFilm, setAfterFilm] = useState(false);
   const [tapePlaying, setTapePlaying] = useState(false);
   const [camera, setCamera] = useState<"orbit" | "cabin">("orbit");
-  const [copyState, setCopyState] = useState("");
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(CA);
-      setCopyState("Copied");
-    } catch {
-      setCopyState("Select the address to copy it.");
-    }
-  };
   if (new URLSearchParams(location.search).has("og"))
     return (
       <main className="og">
@@ -150,7 +142,7 @@ function App() {
             <a href="#recordings">Film</a>
             <a href="#photos">Photos</a>
             <a href="#manifest">Crew</a>
-            <a href="#incident">$INCIDENT</a>
+            <a href="#token">$INCIDENT</a>
             <ArchiveMusic afterFilm={afterFilm} tapePlaying={tapePlaying} />
           </nav>
           <a className="project-x" href={X_URL} aria-label="Project on X">
@@ -175,7 +167,10 @@ function App() {
                 <br />
                 Only CaseOh came home.
               </p>
+              <div className="hero-actions">
+                {CA ? <a className="buy-incident" href={BUY_URL}>Buy $INCIDENT ↗</a> : <a className="buy-incident" href="#token" aria-label="Buy $INCIDENT at launch. View token details">Buy $INCIDENT <small>At launch</small></a>}
               <a className="scroll-start" href="#recordings">Scroll through the flight <span aria-hidden="true">↓</span></a>
+              </div>
               <button className="replay-intro" onClick={() => { setTapePlaying(false); setScreening(true); window.scrollTo(0, 0); }}>Replay opening</button>
             </div>
             <div className="camera-console">
@@ -187,6 +182,7 @@ function App() {
             </div>
           </div>
         </section>
+        <TokenFile />
         <Story onPlayback={setTapePlaying} />
         <FlightPhotos />
         <section id="manifest" className="manifest section">
@@ -220,7 +216,7 @@ function App() {
                     </summary>
                     <p>{bio}</p>
                     <button onClick={() => jumpToChapter(i)}>
-                      Play the related tape
+                      Play {chapters.find(chapter => chapter.id === i)?.title}
                     </button>
                   </details>
                 ))}
@@ -237,12 +233,8 @@ function App() {
             <p>Jupiter 2011 Incident</p>
           </div>
           <div className="footer-links">
-            <div className="contract-slot">
-              <small>Contract address</small>
-              {CA ? <><code>{CA}</code><button type="button" onClick={copy} aria-live="polite">{copyState || "Copy CA"}</button></> : <span>CA coming soon</span>}
-            </div>
-            <a href={CA ? "https://dexscreener.com/solana/" + CA : "https://dexscreener.com/solana"}>DEX Screener ↗</a>
-            <a href={CA ? "https://pump.fun/coin/" + CA : "https://pump.fun/"}>Pump.fun ↗</a>
+            <a href="#token">Token details</a>
+            {CA && <><a href={CHART_URL}>DEX Screener ↗</a><a href={BUY_URL}>Pump.fun ↗</a></>}
             <a href={X_COMMUNITY_URL}>X Community ↗</a>
           </div>
         </div>

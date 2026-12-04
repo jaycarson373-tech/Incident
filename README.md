@@ -8,7 +8,7 @@ To replace a tape with a large local download, install FFmpeg (including ffprobe
 
 The crew print comes from the supplied project artwork. The return broadcast is the @lez_az fan image archived by Know Your Meme. The manifest follows the CaseOh survivor cut.
 
-Set `VITE_CA` in Vercel and redeploy to enable the token, chart and address controls. The footer shows the pending address and links to the platforms until a mint is configured. Set VITE_X_URL to the replacement X profile and redeploy. The share layout is at `/?og`.
+Set `VITE_CA` in Vercel and redeploy to enable the token, chart and address controls. Until a mint is configured the hero links to the launch status, and the token panel links to the project community. Once configured, buy and chart links resolve to that mint. The panel refreshes public data once a minute while visible. DEX Screener supplies market cap from the deepest indexed Solana base-token pair; GeckoTerminal supplies holder count and hourly closes for that pool. Missing or delayed records stay unavailable. These are read-only requests. Set VITE_X_URL to the replacement X profile and redeploy. The share layout is at `/?og`.
 
 Jupiter imagery: NASA/JPL/Space Science Institute, PIA02873.
 
@@ -19,3 +19,5 @@ Flight photographs uses the five supplied JPEGs in a contact sheet below the ext
 The project logo is the owner-supplied cabin portrait. The header and tab icon use small derivatives of the square original used for link previews.
 
 Every page load starts with the supplied four-second Jupiter title film. The opening video requests audible autoplay on load. If the browser requires a gesture, it starts muted with a Tap for sound button over the film. A tap restarts it with audio from frame one. The MOV is encoded as H.264 for browser compatibility. The archive soundtrack is the original AAC stream extracted from the second supplied clip. It loops after the title ends, pauses during archive recordings and offers a Play music control where browsers require a gesture. Skip opens the archive quietly. Reduced-motion visitors can start the title manually.
+
+Film transport controls use the native media element for playback, seeking, sound and fullscreen. The supplied crew photo is the source for the wide 1200 × 630 social card and four higher-resolution contact portraits. Trader Joe retains his archive portrait. UI references reviewed: https://21st.dev/ and https://reactbits.dev/. All interface code is original.

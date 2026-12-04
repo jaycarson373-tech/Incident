@@ -1,4 +1,16 @@
-export const CA = ((import.meta.env.VITE_CA as string | undefined) ?? "").trim();
+const mint = ((import.meta.env.VITE_CA as string | undefined) ?? "").trim();
+const alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+function isPublicKey(value: string) {
+  if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(value)) return false;
+  let decoded = 0n;
+  for (const digit of value) decoded = decoded * 58n + BigInt(alphabet.indexOf(digit));
+  const leadingZeros = value.match(/^1*/)?.[0].length ?? 0;
+  return leadingZeros + (decoded ? Math.ceil(decoded.toString(2).length / 8) : 0) === 32;
+}
+if (mint && !isPublicKey(mint)) console.error("Invalid VITE_CA. Token links are disabled.");
+export const CA = isPublicKey(mint) ? mint : "";
+export const BUY_URL = CA ? "https://pump.fun/coin/" + CA : "";
+export const CHART_URL = CA ? "https://dexscreener.com/solana/" + CA : "";
 export const X_URL = (import.meta.env.VITE_X_URL as string | undefined)?.trim() || "https://x.com/JupIncident2011";
 export const X_COMMUNITY_URL = "https://x.com/i/communities/2035175445306491179";
 export const SURVIVOR = "7712188634488769814";

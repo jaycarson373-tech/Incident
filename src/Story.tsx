@@ -22,6 +22,26 @@ type SceneProps = {
 function Scene({ chapter, index, sound, setSound, continuous, setContinuous, onEnd }: SceneProps) {
   const video = useRef<HTMLVideoElement>(null);
   const [failed, setFailed] = useState(false);
+  const [playing,setPlaying] = useState(false);
+  const [elapsed,setElapsed] = useState(0);
+  const [duration,setDuration] = useState(0);
+  const clock = (n: number) => Math.floor(n/60) + ":" + String(Math.floor(n%60)).padStart(2, "0");
+  function togglePlay() {
+    const reel = video.current;
+    if (!reel) return;
+    if (!reel.paused) { reel.pause(); return; }
+    if (failed) reel.load();
+    void reel.play().catch((error: DOMException) => { if (error.name !== "AbortError") setFailed(true); });
+  }
+  async function fullscreen() {
+    const reel = video.current as (HTMLVideoElement & {webkitEnterFullscreen?: () => void}) | null;
+    if (!reel) return;
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (document.fullscreenEnabled) await reel.closest("figure")?.requestFullscreen();
+      else reel.webkitEnterFullscreen?.();
+    } catch { reel.controls = true; }
+  }
   function toggleSound() {
     const reel = video.current;
     if (!reel) return;
@@ -39,10 +59,22 @@ function Scene({ chapter, index, sound, setSound, continuous, setContinuous, onE
       </div>
       <figure className="scene-frame">
         <video ref={video} id={"film-" + chapter.id} aria-label={chapter.title}
-          controls playsInline muted={!sound} preload="none"
+          onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onClick={togglePlay}
+          onTimeUpdate={e=>setElapsed(e.currentTarget.currentTime)} onDurationChange={e=>setDuration(Number.isFinite(e.currentTarget.duration) ? e.currentTarget.duration : 0)}
+          playsInline muted={!sound} preload="none"
           poster={"/archive/" + chapter.id + ".webp"} src={"/tapes/" + chapter.id + ".mp4"}
-          onEnded={e => onEnd(e.currentTarget, index)}
+          onEnded={e => {setPlaying(false);onEnd(e.currentTarget, index);}}
           onLoadedData={() => setFailed(false)} onError={() => setFailed(true)} />
+        <div className="tape-transport" role="group" aria-label={chapter.title + " playback"}>
+          <button type="button" aria-label={(failed ? "Retry" : playing ? "Pause" : "Play") + " " + chapter.title} onClick={togglePlay}>
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">{playing ? <path d="M5 2v12m6-12v12" stroke="currentColor" strokeWidth="3"/> : <path d="M3 2l11 6-11 6z" fill="currentColor"/>}</svg>
+          </button>
+          <span>{clock(elapsed)}</span>
+          <input type="range" aria-label={"Seek "+chapter.title} aria-valuetext={clock(elapsed)} min="0" max={duration || 1} step="0.1"
+            disabled={!duration} value={Math.min(elapsed,duration)} onChange={e=>{if(video.current) video.current.currentTime=Number(e.target.value);}}/>
+          <span>{duration ? clock(duration) : "–:––"}</span>
+          <button type="button" aria-label={"Fullscreen "+chapter.title} onClick={fullscreen}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4" fill="none" stroke="currentColor" strokeWidth="1.5"/></svg></button>
+        </div>
         <figcaption>
           <div className="scene-switches">
             <label><input type="checkbox" checked={continuous} onChange={e=>setContinuous(e.target.checked)} /> Auto-next</label>
