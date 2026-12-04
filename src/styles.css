@@ -1011,3 +1011,22 @@ body:has(.print-viewer[open]){overflow:hidden}
 .signal-trace {position:absolute;top:8px;left:3%;width:94%;height:47%;opacity:.95;pointer-events:none}
 .crew-mark {display:block;width:44px;height:44px;border-radius:3px}
 @media(max-width:700px){.crew-mark{width:34px;height:34px}}
+
+/* First reel. Let the silence and the cabin audio carry the opening. */
+.screening {min-height:100svh;background:#080909;color:#e9e2d7;display:grid;grid-template-rows:auto 1fr auto;padding:0 clamp(16px,4vw,72px);font-family:Arial,sans-serif}
+.screening-header,.screening-footer {display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:15px}
+.screening-brand,.slate-label,.screening-footer small,.warning-slate small,.sound-status {font:12px/1.4 var(--mono);letter-spacing:.1em}
+.screening-brand {display:flex;align-items:center;gap:10px;text-transform:uppercase}.screening-brand img {width:35px;height:35px;border-radius:2px}
+.screening-header button,.screening-footer button {background:transparent;color:#e6d9c9;border:1px solid #595149;padding:0 14px;min-height:44px;font:13px var(--mono)}
+.projection {min-height:320px;position:relative;display:grid;place-items:center;background:#030404;border-block:1px solid #3f3831;isolation:isolate}
+.projection[data-warning=true] {background:linear-gradient(90deg,#060808ee 14%,#0b0d0deb 52%,#0b0b0bbd),url('/brand/flight-crew.jpg') center 39% / cover}
+.warning-slate {width:min(850px,100%);padding:clamp(32px,6vw,90px) clamp(18px,4vw,55px)}
+.slate-label {text-transform:uppercase;color:#edb58e;display:flex;align-items:center;gap:10px}.slate-label i {height:8px;width:8px;background:#e88557;border-radius:50%}
+.warning-slate h1 {font:400 clamp(40px,5.8vw,88px)/1.02 Georgia,serif;letter-spacing:-.058em;margin:18px 0;color:#f1eade}
+.warning-slate h1 em {font:inherit;color:#dcb38c}.warning-slate p {font-size:16px;line-height:1.5;color:#c7c1b9;max-width:38ch}
+.sound-action {display:block;min-height:46px;background:#e9ddcb;color:#1c1712;border:0;padding:0 19px;font-weight:600;margin-top:24px}
+.warning-slate small {display:block;margin-top:10px;color:#b4aaa0;letter-spacing:0}
+.projection video {width:100%;height:calc(100svh - 155px);min-height:260px;object-fit:contain}
+.screening-footer {min-height:77px}.screening-footer small {display:block;color:#b5a697;font-size:10px;text-transform:uppercase}
+.screening-footer strong {display:block;margin-top:3px;font:22px/1.1 Georgia,serif}.sound-status {color:#b5a697}.screening-retry {display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+@media(max-width:600px){.screening{padding:0 12px}.screening-brand{gap:7px;font-size:10px}.screening-header button,.screening-footer button{font-size:12px;padding:0 10px}.screening-brand img{width:30px;height:30px}.warning-slate h1 br{display:none}.screening-footer strong{font-size:18px}}

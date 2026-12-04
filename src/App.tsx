@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import OpeningTape, { shouldOpenTape } from "./OpeningTape";
 import Receiver from "./Receiver";
 import FlightPhotos from "./FlightPhotos";
 import { Jupiter } from "./Jupiter";
@@ -97,6 +98,7 @@ function Transmission({ onOpen }: { onOpen: () => void }) {
   );
 }
 function App() {
+  const [screening, setScreening] = useState(shouldOpenTape);
   const [camera, setCamera] = useState<"orbit" | "cabin">("orbit");
   const [selected, setSelected] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -138,6 +140,10 @@ function App() {
         />
       </main>
     );
+  if (screening) return <OpeningTape onClose={() => {
+    setScreening(false);
+    requestAnimationFrame(() => document.getElementById("case-title")?.focus({ preventScroll: true }));
+  }} />;
   return (
     <div id="top">
       <a className="skip" href="#recordings">
@@ -159,9 +165,9 @@ function App() {
           <div className="wrap hero-grid">
             <div className="intro">
               <div className="eyebrow">
-                <b /> Flight recorder &nbsp;/&nbsp; 2011
+                <b /> Open case &nbsp;/&nbsp; 2011
               </div>
-              <h1>
+              <h1 id="case-title" tabIndex={-1}>
                 The Jupiter
                 <br />
                 <em>Incident.</em>
@@ -172,11 +178,11 @@ function App() {
                 Only CaseOh came home.
               </p>
               <p className="intro-copy">
-                Listen to the cockpit tape. Just before the screaming, someone says it three times.
+                One tape ends with a name. The news broadcast gives no cause. What happened in the cabin?
               </p>
-              <button className="play-main" onClick={() => openTape(0, true)}>
-                <span aria-hidden="true">▶︎</span> Play the black box{" "}
-                <small>1:59</small>
+              <button className="play-main" onClick={() => { setPlaying(false); setScreening(true); window.scrollTo(0, 0); }}>
+                <span aria-hidden="true">▶︎</span> Replay the opening{" "}
+                <small>0:29</small>
               </button>
               <a className="radio-link" href="#receiver">Tune the receiver</a>
             </div>
